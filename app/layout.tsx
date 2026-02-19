@@ -6,6 +6,10 @@ import { Header } from "@/components/Header";
 export const metadata: Metadata = {
   title: "UMA Discussions",
   description: "Threaded discussions for every UMA vote",
+  icons: {
+    icon: "/logo.png",
+    apple: "/logo.png",
+  },
 };
 
 export default function RootLayout({

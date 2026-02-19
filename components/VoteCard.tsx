@@ -3,6 +3,14 @@
 import Link from "next/link";
 import type { Vote } from "@/lib/uma";
 
+const PLATFORM_URLS: Record<string, string> = {
+  Polymarket: "https://polymarket.com",
+  "Predict.Fun": "https://predict.fun",
+  Probable: "https://probable.com",
+  OSnap: "https://uma.xyz/osnap",
+  Across: "https://across.to",
+};
+
 interface VoteCardProps {
   vote: Vote;
   postCount?: number;
@@ -85,7 +93,20 @@ export function VoteCard({ vote, postCount = 0 }: VoteCardProps) {
       )}
 
       <div className="flex items-center justify-between text-xs text-grey-800">
-        <span>{formatTimeAgo(vote.time)}</span>
+        <span className="flex items-center gap-2">
+          <span>{formatTimeAgo(vote.time)}</span>
+          {vote.origin && PLATFORM_URLS[vote.origin] && (
+            <a
+              href={PLATFORM_URLS[vote.origin]}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className="inline-flex items-center gap-0.5 text-xs font-medium text-grey-800 hover:text-black transition-colors underline underline-offset-2"
+            >
+              {vote.origin} ↗
+            </a>
+          )}
+        </span>
         <span className="flex items-center gap-1">
           <svg
             xmlns="http://www.w3.org/2000/svg"

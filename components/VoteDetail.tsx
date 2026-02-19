@@ -1,6 +1,7 @@
 "use client";
 
 import type { Vote } from "@/lib/uma";
+import { PlatformLink } from "./PlatformLink";
 
 interface VoteDetailProps {
   vote: Vote;
@@ -66,6 +67,15 @@ export function VoteDetail({ vote }: VoteDetailProps) {
           </a>
         )}
       </div>
+
+      {vote.origin && vote.origin !== "UMA" && (
+        <div className="mb-4">
+          <PlatformLink
+            origin={vote.origin}
+            questionId={vote.polymarketQuestionId}
+          />
+        </div>
+      )}
 
       {vote.description && (
         <p className="text-sm text-grey-800 mb-4 leading-relaxed whitespace-pre-wrap">

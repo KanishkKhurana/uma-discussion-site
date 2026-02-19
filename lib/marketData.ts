@@ -31,6 +31,7 @@ export type MarketData = {
   umipLink?: string;
   umipNumber?: string;
   isGovernance: boolean;
+  polymarketQuestionId?: string;
 };
 
 // ─── ABI / topics ─────────────────────────────────────────────────────────────
@@ -181,6 +182,26 @@ function bytes32ToString(hex: string): string {
   }
 }
 
+// ─── Polymarket question ID ───────────────────────────────────────────────────
+
+/**
+ * Strips ooRequester, childRequester, childChainId fields from resolved L2
+ * ancillary data — matches voter-dapp sanitizeAncillaryData exactly.
+ */
+function sanitizeAncillaryData(decodedAncillaryData: string): string {
+  return decodedAncillaryData.replace(
+    /(?:,\s*)?(ooRequester|childChainId|childRequester):[^,]+/g,
+    ""
+  );
+}
+
+function computePolymarketQuestionId(resolvedAncillaryData: string): string {
+  return ethers.utils.solidityKeccak256(
+    ["string"],
+    [sanitizeAncillaryData(resolvedAncillaryData)]
+  );
+}
+
 // ─── Origin detection ─────────────────────────────────────────────────────────
 
 const POLYMARKET_SOURCES = [
@@ -287,11 +308,16 @@ export async function getMarketData(
         getDescriptionFromAncillaryData(resolved) ??
         "No description found.";
       const origin = detectOrigin(decodedIdentifier, resolved);
+      const polymarketQuestionId =
+        origin === "Polymarket"
+          ? computePolymarketQuestionId(resolved)
+          : undefined;
       return {
         title,
         description,
         origin,
         isGovernance: false,
+        polymarketQuestionId,
         ...getUmipInfo(decodedIdentifier),
       };
     } catch (err) {
@@ -304,11 +330,17 @@ export async function getMarketData(
   const directTitle = getTitleFromAncillaryData(decodedAncillaryStr);
   const directDescription = getDescriptionFromAncillaryData(decodedAncillaryStr);
   if (directTitle) {
+    const directOrigin = detectOrigin(decodedIdentifier, decodedAncillaryStr);
+    const directQuestionId =
+      directOrigin === "Polymarket"
+        ? computePolymarketQuestionId(decodedAncillaryStr)
+        : undefined;
     return {
       title: directTitle,
       description: directDescription ?? "No description found.",
-      origin: detectOrigin(decodedIdentifier, decodedAncillaryStr),
+      origin: directOrigin,
       isGovernance: false,
+      polymarketQuestionId: directQuestionId,
       ...getUmipInfo(decodedIdentifier),
     };
   }

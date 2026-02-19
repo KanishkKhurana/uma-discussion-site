@@ -18,6 +18,7 @@ export type Vote = {
   isGovernance: boolean;
   umipLink?: string;
   umipNumber?: string;
+  polymarketQuestionId?: string;
   phase: VotePhase;
   phaseEndsAt: number | null;
 };
@@ -144,6 +145,7 @@ async function enrichVote(
     isGovernance: market.isGovernance,
     umipLink: market.umipLink,
     umipNumber: market.umipNumber,
+    polymarketQuestionId: market.polymarketQuestionId,
     phase,
     phaseEndsAt,
   };

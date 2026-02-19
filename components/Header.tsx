@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { WalletButton } from "./WalletButton";
 
@@ -11,9 +12,7 @@ export function Header() {
     >
       <div className="max-w-page mx-auto px-4 h-full flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-full bg-red-500 flex items-center justify-center">
-            <span className="text-white font-bold text-sm">U</span>
-          </div>
+          <Image src="/logo.png" alt="UMA" width={32} height={32} className="rounded-full" />
           <span className="font-semibold text-lg text-black">
             UMA Discussions
           </span>
