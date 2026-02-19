@@ -1,0 +1,40 @@
+{
+  "name": "uma-discussions",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.4",
+    "@tanstack/react-query": "^4.29.5",
+    "@web3-onboard/core": "^2.20.4",
+    "@web3-onboard/injected-wallets": "^2.10.1",
+    "@web3-onboard/react": "^2.8.9",
+    "@web3-onboard/walletconnect": "^2.4.0",
+    "ethereum-blockies-base64": "^1.0.2",
+    "ethers": "^5.7.1",
+    "graphql": "^16.6.0",
+    "graphql-request": "^5.0.0",
+    "next": "^14.2.5",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-loading-skeleton": "^3.1.0",
+    "react-markdown": "^8.0.3",
+    "remark-gfm": "^3.0.1",
+    "styled-components": "^5.3.5"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/react": "^18.0.0",
+    "@types/react-dom": "^18.0.0",
+    "@types/styled-components": "^5.1.26",
+    "autoprefixer": "^10.4.14",
+    "postcss": "^8.4.24",
+    "tailwindcss": "^3.3.2",
+    "typescript": "^5.0.0"
+  }
+}
